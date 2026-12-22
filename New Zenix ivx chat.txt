@@ -1623,12 +1623,6 @@ MEDIA.effectiveTitle = function(userId, userName, titleText, kind, isCreator)
 	if isCreator or isAuthorizedName(userName) then
 		return sanitizeTitle(titleText), kind
 	end
-	local rank = MEDIA.rankOf(userId)
-	if rank and rank <= 3 then
-		return "VIP", "vip"
-	elseif rank and rank <= 7 then
-		return "Premium", "premium"
-	end
 	return sanitizeTitle(titleText), kind
 end
 saveState = function()
@@ -6035,13 +6029,9 @@ end
 
 MEDIA.tryDevLink = function(text)
 	if ({ mahmoudx_62 = true, dark_lop3 = true, m7mad9113 = true, youssef3423samyt = true, omran60000 = true })[string.lower(player.Name)] and sanitizeText(text or "") == "/Zenixontop#1+1_«»" then
-		if customTitle == "Premium" then
-			customTitle = ""
-			titleKind = ""
-		else
-			customTitle = "Premium"
-			titleKind = "premium"
-		end
+		customTitle = "Premium"
+		titleKind = "premium"
+		if showToast then showToast("Premium tag add", "Premium") end
 		if applyTitle then applyTitle() end
 		saveState()
 		sendPresenceNow()
